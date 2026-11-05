@@ -34,9 +34,9 @@
         </section>
 
         <section class="section-shell py-12 md:py-16">
-            <div class="grid gap-3 overflow-hidden rounded-[2rem] border border-[#e8dcc0] bg-[#fffdf9] p-3 shadow-[var(--shadow)] md:h-[480px] md:grid-cols-[1.5fr_1fr_1fr] md:grid-rows-2">
+            <div class="grid grid-cols-2 gap-3 overflow-hidden rounded-[2rem] border border-[#e8dcc0] bg-[#fffdf9] p-3 shadow-[var(--shadow)] md:grid-cols-[1.5fr_1fr_1fr]">
                 @foreach ($room['gallery'] as $index => $image)
-                    <div class="{{ $index === 0 ? 'md:row-span-2' : '' }} group relative min-h-52 overflow-hidden rounded-[1.35rem] {{ $index === 0 ? 'md:min-h-0' : 'md:min-h-0' }}">
+                    <div class="{{ $index === 0 ? 'col-span-2 min-h-52 md:col-span-1 md:row-span-2 md:min-h-[480px]' : 'min-h-52' }} group relative overflow-hidden rounded-[1.35rem]">
                         <img
                             src="{{ $image }}"
                             alt="{{ __('site.rooms.' . $room['slug'] . '.name') }} — {{ __('site.details.gallery_alt') }} {{ $index + 1 }}"

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\RoomCatalog;
 use Tests\TestCase;
 
 class ChambresTest extends TestCase
@@ -35,6 +36,42 @@ class ChambresTest extends TestCase
             ->assertSee(route('chambre.details', ['type' => 'double']))
             ->assertSee(route('chambre.details', ['type' => 'triple']))
             ->assertSee(route('chambre.details', ['type' => 'suite']));
+    }
+
+    public function test_room_cards_and_detail_galleries_use_the_same_room_photos(): void
+    {
+        $rooms = RoomCatalog::all();
+        $listing = $this->get('/chambres')->assertOk();
+
+        foreach ($rooms as $room) {
+            $listing->assertSee($room['image']);
+            $this->assertSame($room['gallery'][0], $room['image']);
+        }
+
+        foreach ($rooms as $slug => $room) {
+            $detail = $this->get('/chambres/' . $slug)->assertOk();
+            $this->assertSame(
+                1,
+                preg_match('/<section class="section-shell py-12 md:py-16">(.*?)<\/section>/s', $detail->getContent(), $matches),
+                'Expected the room gallery to be rendered.'
+            );
+            $gallery = $matches[1];
+
+            foreach ($room['gallery'] as $image) {
+                $this->assertStringContainsString($image, $gallery);
+                $this->assertFileExists(public_path(ltrim(parse_url($image, PHP_URL_PATH), '/')));
+            }
+
+            foreach ($rooms as $otherSlug => $otherRoom) {
+                if ($otherSlug === $slug) {
+                    continue;
+                }
+
+                foreach ($otherRoom['gallery'] as $image) {
+                    $this->assertStringNotContainsString($image, $gallery);
+                }
+            }
+        }
     }
 
     public function test_room_detail_page_displays_room_information_gallery_and_amenities(): void

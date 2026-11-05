@@ -13,21 +13,23 @@ class RoomCatalog
         'suite' => 1200,
     ];
 
+    private const PHOTO_GALLERIES = [
+        'single' => ['room1.jpg', 'CH VERT.jpg', 'ch2.jpg'],
+        'double' => ['ROOMS 1.jpg', 'DOUBLE.jpg', 'DOUBLE 3.jpg', 'CH2D.jpg', 'D2.jpg', 'D3.jpg'],
+        'triple' => ['HT1.jpg', 'T5.jpg', 'CH3.jpg'],
+        'suite' => ['C1.jpg', 'C2.jpg', 'CH4.jpg', 'CH4VERT.jpg', 'CH5.jpg'],
+    ];
+
     public static function all(): array
     {
-        $images = [
-            'single' => asset('images/rooms/atlas.jpg'),
-            'double' => asset('images/rooms/palm.jpg'),
-            'triple' => asset('images/rooms/palm.jpg'),
-            'suite' => asset('images/rooms/suite.jpg'),
-        ];
+        $galleries = [];
 
-        $galleries = [
-            'single' => [$images['single'], $images['double'], $images['suite'], asset('images/hero.jpg')],
-            'double' => [$images['double'], $images['single'], $images['suite'], asset('images/hero.jpg')],
-            'triple' => [$images['triple'], $images['single'], $images['suite'], asset('images/hero.jpg')],
-            'suite' => [$images['suite'], $images['double'], $images['single'], asset('images/hero.jpg')],
-        ];
+        foreach (self::PHOTO_GALLERIES as $slug => $photos) {
+            $galleries[$slug] = array_map(
+                fn (string $photo): string => asset('images/rooms/' . $photo),
+                $photos
+            );
+        }
 
         $surfaces = [
             'single' => '18 m²',
@@ -43,7 +45,7 @@ class RoomCatalog
                 'price' => self::PRICES[$slug],
                 'capacity' => $capacity,
                 'surface' => $surfaces[$slug] ?? null,
-                'image' => $images[$slug],
+                'image' => $galleries[$slug][0],
                 'gallery' => $galleries[$slug],
             ];
         }
