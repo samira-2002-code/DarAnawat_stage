@@ -24,6 +24,7 @@
         <div>
             <label class="mb-2 block text-sm font-semibold" for="price_per_night">{{ __('site.owner.rooms.price') }} (MAD)</label>
             <input id="price_per_night" class="form-field" name="price_per_night" type="number" min="1" max="100000000" step="1" required value="{{ old('price_per_night', $room->price_per_night) }}">
+            <p class="mt-2 text-xs leading-5 text-[#6c756e]">{{ __('site.owner.rooms.price_note') }}</p>
             @error('price_per_night')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
         </div>
         <div>

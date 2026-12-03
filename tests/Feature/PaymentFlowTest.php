@@ -16,6 +16,39 @@ class PaymentFlowTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_customer_dashboard_labels_are_translated_in_every_locale(): void
+    {
+        $user = User::factory()->create();
+        $localizedLabels = [
+            'fr' => ['Mes réservations', 'Aucune réservation n’a encore été enregistrée.', 'Voir le détail du paiement'],
+            'en' => ['My reservations', 'No reservations have been recorded yet.', 'View payment details'],
+            'es' => ['Mis reservas', 'Todavía no se ha registrado ninguna reserva.', 'Ver los detalles del pago'],
+            'ar' => ['حجوزاتي', 'لم يتم تسجيل أي حجوزات بعد.', 'عرض تفاصيل الدفع'],
+        ];
+
+        foreach ($localizedLabels as $locale => [$title, $emptyState, $detailsLink]) {
+            $this->actingAs($user)
+                ->withSession(['locale' => $locale])
+                ->get(route('payments.index'))
+                ->assertOk()
+                ->assertSee($title)
+                ->assertSee($emptyState)
+                ->assertDontSee('site.payment.');
+        }
+
+        $this->createReservation($user);
+
+        foreach ($localizedLabels as $locale => [$title, $emptyState, $detailsLink]) {
+            $this->actingAs($user)
+                ->withSession(['locale' => $locale])
+                ->get(route('payments.index'))
+                ->assertOk()
+                ->assertSee($title)
+                ->assertSee($detailsLink)
+                ->assertDontSee('site.payment.');
+        }
+    }
+
     public function test_authenticated_customer_can_view_their_amount_and_bank_instructions(): void
     {
         $user = User::factory()->create();

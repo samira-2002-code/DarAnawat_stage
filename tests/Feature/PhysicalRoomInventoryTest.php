@@ -6,6 +6,7 @@ use App\Models\Payment;
 use App\Models\Reservation;
 use App\Models\Room;
 use App\Models\User;
+use App\Support\Currency;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -50,6 +51,11 @@ class PhysicalRoomInventoryTest extends TestCase
         $this->assertSame(1250, $room->price_per_night);
         $this->assertSame(Room::STATUS_AVAILABLE, $room->status);
 
+        $this->get(route('owner.rooms.edit', $room))
+            ->assertOk()
+            ->assertSee('name="price_per_night"', false)
+            ->assertSee('value="1250"', false);
+
         $this->get(route('owner.rooms.index', ['search' => 'D-10', 'room_type' => 'double', 'status' => 'available']))
             ->assertOk()
             ->assertSee('D-101')
@@ -66,10 +72,57 @@ class PhysicalRoomInventoryTest extends TestCase
         $this->assertSame('D-102', $room->room_number);
         $this->assertSame(1450, $room->price_per_night);
         $this->assertSame(Room::STATUS_MAINTENANCE, $room->status);
+        $this->get(route('owner.rooms.edit', $room))
+            ->assertOk()
+            ->assertSee('value="1450"', false);
+        $this->get(route('owner.rooms.index'))
+            ->assertOk()
+            ->assertSee(Currency::formatMad(1450, 'fr'));
 
         $this->delete(route('owner.rooms.destroy', $room))
             ->assertRedirect(route('owner.rooms.index'));
         $this->assertDatabaseMissing('rooms', ['id' => $room->getKey()]);
+    }
+
+    public function test_room_price_must_be_an_integer_within_the_supported_range(): void
+    {
+        $owner = $this->createOwner();
+
+        $this->actingAs($owner)
+            ->from(route('owner.rooms.create'))
+            ->post(route('owner.rooms.store'), $this->validRoom([
+                'price_per_night' => 0,
+            ]))
+            ->assertSessionHasErrors('price_per_night');
+
+        $this->from(route('owner.rooms.create'))
+            ->post(route('owner.rooms.store'), $this->validRoom([
+                'price_per_night' => 100000001,
+            ]))
+            ->assertSessionHasErrors('price_per_night');
+
+        $this->assertDatabaseCount('rooms', 0);
+    }
+
+    public function test_new_reservation_uses_category_rate_instead_of_inventory_reference_price(): void
+    {
+        Room::query()->create($this->validRoom([
+            'price_per_night' => 1450,
+        ]));
+
+        $this->post(route('reservations.store'), [
+            'guest_name' => 'Request Guest',
+            'guest_email' => 'request@example.com',
+            'room_type' => 'double',
+            'check_in' => $this->date(10),
+            'check_out' => $this->date(12),
+            'guests' => 2,
+        ])->assertRedirect(route('reservations.create'));
+
+        $this->assertDatabaseHas('payments', [
+            'reservation_id' => Reservation::query()->value('id'),
+            'amount_mad' => config('rooms.rates_mad.double') * 2,
+        ]);
     }
 
     public function test_room_numbers_are_unique_and_categories_must_be_supported(): void

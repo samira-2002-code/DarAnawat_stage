@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Tests\TestCase;
 
 class NavbarLocalizationTest extends TestCase
@@ -53,6 +54,16 @@ class NavbarLocalizationTest extends TestCase
             ->assertOk()
             ->assertSee('<html lang="fr" dir="ltr">', false)
             ->assertSee('L’héritage marocain rencontre l’élégance moderne.');
+    }
+
+    public function test_authenticated_navigation_keeps_logout_available_on_small_screens(): void
+    {
+        $this->actingAs(new User(['name' => 'QA Customer', 'email' => 'qa.customer@example.test']))
+            ->get('/')
+            ->assertOk()
+            ->assertSee(route('logout'), false)
+            ->assertSee('Déconnexion')
+            ->assertDontSee('hidden sm:block', false);
     }
 
     public function test_arabic_pages_use_rtl_and_translated_content(): void
