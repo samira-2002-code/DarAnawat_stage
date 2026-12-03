@@ -5,12 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreReservationRequest;
 use App\Models\Payment;
 use App\Models\Reservation;
+use App\Support\RoomCatalog;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
-use LogicException;
 
 class ReservationController extends Controller
 {
@@ -33,11 +33,7 @@ class ReservationController extends Controller
     public function store(StoreReservationRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-        $nightlyRate = config('rooms.rates_mad.'.$validated['room_type']);
-
-        if (! is_int($nightlyRate) || $nightlyRate < 1) {
-            throw new LogicException('A valid room rate must be configured for every reservable room.');
-        }
+        $nightlyRate = RoomCatalog::priceFor($validated['room_type']);
 
         $nights = CarbonImmutable::parse($validated['check_in'])
             ->diffInDays(CarbonImmutable::parse($validated['check_out']));

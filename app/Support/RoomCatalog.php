@@ -3,16 +3,10 @@
 namespace App\Support;
 
 use App\Models\Reservation;
+use LogicException;
 
 class RoomCatalog
 {
-    public const PRICES = [
-        'single' => 800,
-        'double' => 1200,
-        'triple' => 1500,
-        'suite' => 1200,
-    ];
-
     private const PHOTO_GALLERIES = [
         'single' => ['room1.jpg', 'CH VERT.jpg', 'ch2.jpg'],
         'double' => ['ROOMS 1.jpg', 'DOUBLE.jpg', 'DOUBLE 3.jpg', 'CH2D.jpg', 'D2.jpg', 'D3.jpg'],
@@ -42,7 +36,7 @@ class RoomCatalog
         foreach (Reservation::ROOM_CAPACITIES as $slug => $capacity) {
             $rooms[$slug] = [
                 'slug' => $slug,
-                'price' => self::PRICES[$slug],
+                'price' => self::priceFor($slug),
                 'capacity' => $capacity,
                 'surface' => $surfaces[$slug] ?? null,
                 'image' => $galleries[$slug][0],
@@ -51,5 +45,16 @@ class RoomCatalog
         }
 
         return $rooms;
+    }
+
+    public static function priceFor(string $slug): int
+    {
+        $price = config('rooms.rates_mad.'.$slug);
+
+        if (! is_int($price) || $price < 1) {
+            throw new LogicException("A valid room rate must be configured for [{$slug}].");
+        }
+
+        return $price;
     }
 }

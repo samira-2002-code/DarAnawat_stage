@@ -2,8 +2,9 @@
 
 return [
     'rates_mad' => [
-        'single' => 790,
-        'double' => 1090,
-        'suite' => 1690,
+        'single' => 800,
+        'double' => 1200,
+        'triple' => 1500,
+        'suite' => 1200,
     ],
 ];

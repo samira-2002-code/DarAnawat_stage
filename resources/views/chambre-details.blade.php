@@ -103,7 +103,7 @@
 
         <section class="section-shell pb-12 md:pb-16">
             <div class="grid overflow-hidden rounded-[2rem] bg-[#122b29] text-white shadow-[var(--shadow)] md:grid-cols-[0.85fr_1.15fr]">
-                <div class="min-h-64 bg-cover bg-center" style="background-image: url('{{ asset('images/hero.jpg') }}');"></div>
+                <div class="min-h-64 bg-cover bg-center" style="background-image: url('{{ asset('images/rooms/ROOMS 1.jpg') }}');"></div>
                 <div class="p-7 md:p-12">
                     <p class="section-kicker !text-[#e2c88c]">{{ __('site.details.marrakech.kicker') }}</p>
                     <h2 class="font-display text-4xl leading-tight md:text-5xl">{{ __('site.details.marrakech.title') }}</h2>

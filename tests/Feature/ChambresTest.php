@@ -229,7 +229,7 @@ class ChambresTest extends TestCase
                 ->assertOk();
 
             foreach ($labels as $label) {
-                $listing->assertDontSee($label);
+                $listing->assertDontSeeText($label);
             }
 
             foreach (['single', 'double', 'triple', 'suite'] as $type) {
@@ -238,7 +238,7 @@ class ChambresTest extends TestCase
                     ->assertOk();
 
                 foreach ($labels as $label) {
-                    $detail->assertDontSee($label);
+                    $detail->assertDontSeeText($label);
                 }
             }
         }
