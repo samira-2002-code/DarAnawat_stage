@@ -34,9 +34,9 @@
         </section>
 
         <section class="section-shell py-12 md:py-16">
-            <div class="grid gap-3 overflow-hidden rounded-[2rem] border border-[#e8dcc0] bg-[#fffdf9] p-3 shadow-[var(--shadow)] md:h-[480px] md:grid-cols-[1.5fr_1fr_1fr] md:grid-rows-2">
+            <div class="grid grid-cols-2 gap-3 overflow-hidden rounded-[2rem] border border-[#e8dcc0] bg-[#fffdf9] p-3 shadow-[var(--shadow)] md:grid-cols-[1.5fr_1fr_1fr]">
                 @foreach ($room['gallery'] as $index => $image)
-                    <div class="{{ $index === 0 ? 'md:row-span-2' : '' }} group relative min-h-52 overflow-hidden rounded-[1.35rem] {{ $index === 0 ? 'md:min-h-0' : 'md:min-h-0' }}">
+                    <div class="{{ $index === 0 ? 'col-span-2 min-h-52 md:col-span-1 md:row-span-2 md:min-h-[480px]' : 'min-h-52' }} group relative overflow-hidden rounded-[1.35rem]">
                         <img
                             src="{{ $image }}"
                             alt="{{ __('site.rooms.' . $room['slug'] . '.name') }} — {{ __('site.details.gallery_alt') }} {{ $index + 1 }}"
@@ -103,7 +103,7 @@
 
         <section class="section-shell pb-12 md:pb-16">
             <div class="grid overflow-hidden rounded-[2rem] bg-[#122b29] text-white shadow-[var(--shadow)] md:grid-cols-[0.85fr_1.15fr]">
-                <div class="min-h-64 bg-cover bg-center" style="background-image: url('{{ asset('images/hero.jpg') }}');"></div>
+                <div class="min-h-64 bg-cover bg-center" style="background-image: url('{{ asset('images/rooms/ROOMS 1.jpg') }}');"></div>
                 <div class="p-7 md:p-12">
                     <p class="section-kicker !text-[#e2c88c]">{{ __('site.details.marrakech.kicker') }}</p>
                     <h2 class="font-display text-4xl leading-tight md:text-5xl">{{ __('site.details.marrakech.title') }}</h2>

@@ -31,7 +31,7 @@ Route::get('/language/{locale}', function (Request $request, string $locale) {
 })->name('language.switch');
 
 Route::get('/', function () {
-    return view('home');
+    return view('home', ['rooms' => RoomCatalog::all()]);
 })->name('home');
 
 Route::get('/chambres', function () {
