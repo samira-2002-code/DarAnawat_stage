@@ -5,7 +5,7 @@
 @section('content')
     <main class="overflow-hidden bg-[#f9f5ef] text-[#1d2d2a]">
         <section class="hero relative min-h-[520px] overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center opacity-35" style="background-image: url('{{ asset('images/hero.jpg') }}');"></div>
+            <div class="absolute inset-0 bg-cover bg-center opacity-35" style="background-image: url('{{ asset('images/rooms/ROOMS 1.jpg') }}');"></div>
             <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,18,16,0.82),rgba(10,18,16,0.38))]"></div>
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(200,165,90,0.2),transparent_34%)]"></div>
 

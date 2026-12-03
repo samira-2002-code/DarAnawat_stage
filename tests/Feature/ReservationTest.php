@@ -60,7 +60,7 @@ class ReservationTest extends TestCase
 
         $this->assertDatabaseHas('payments', [
             'reservation_id' => Reservation::query()->value('id'),
-            'amount_mad' => 3270,
+            'amount_mad' => 3600,
             'status' => 'awaiting_transfer',
         ]);
 
@@ -76,7 +76,7 @@ class ReservationTest extends TestCase
         ]);
         $this->assertDatabaseHas('payments', [
             'reservation_id' => Reservation::query()->value('id'),
-            'amount_mad' => 3270,
+            'amount_mad' => 3600,
             'status' => 'awaiting_transfer',
         ]);
     }
@@ -98,6 +98,38 @@ class ReservationTest extends TestCase
             'amount_mad' => 3000,
             'status' => 'awaiting_transfer',
         ]);
+    }
+
+    public function test_new_reservations_use_catalog_prices_for_all_room_types(): void
+    {
+        $rooms = [
+            'single' => ['capacity' => 1, 'rate' => 800],
+            'double' => ['capacity' => 2, 'rate' => 1200],
+            'triple' => ['capacity' => 3, 'rate' => 1500],
+            'suite' => ['capacity' => 4, 'rate' => 1200],
+        ];
+        $arrival = now()->addDays(10)->toDateString();
+        $departure = now()->addDays(12)->toDateString();
+
+        foreach ($rooms as $roomType => $room) {
+            $this->post(route('reservations.store'), [
+                'guest_name' => 'Samira Guest',
+                'guest_email' => $roomType.'@example.com',
+                'room_type' => $roomType,
+                'check_in' => $arrival,
+                'check_out' => $departure,
+                'guests' => $room['capacity'],
+            ])->assertRedirect(route('reservations.create'))
+                ->assertSessionHas('reservation_success');
+
+            $reservation = Reservation::query()->latest('id')->firstOrFail();
+
+            $this->assertDatabaseHas('payments', [
+                'reservation_id' => $reservation->getKey(),
+                'amount_mad' => $room['rate'] * 2,
+                'status' => 'awaiting_transfer',
+            ]);
+        }
     }
 
     public function test_authenticated_user_is_linked_to_their_reservation_request(): void

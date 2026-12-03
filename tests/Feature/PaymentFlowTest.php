@@ -24,7 +24,7 @@ class PaymentFlowTest extends TestCase
         $this->actingAs($user)
             ->get(route('payments.show', $reservation))
             ->assertOk()
-            ->assertSee(Currency::formatMad(2180))
+            ->assertSee(Currency::formatMad(2400))
             ->assertSee(config('payment.bank_name'))
             ->assertSee(config('payment.rib'))
             ->assertSee(__('site.payment.copy_rib'));

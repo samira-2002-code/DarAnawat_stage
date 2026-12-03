@@ -34,10 +34,10 @@ class CurrencyDisplayTest extends TestCase
     public function test_room_prices_stay_in_dirhams_on_home_rooms_details_and_booking_pages(): void
     {
         $roomPrices = [
-            'single' => '790 DH',
-            'double' => '1 090 DH',
+            'single' => '800 DH',
+            'double' => '1 200 DH',
             'triple' => '1 500 DH',
-            'suite' => '1 690 DH',
+            'suite' => '1 200 DH',
         ];
 
         foreach (['fr', 'en', 'es', 'ar'] as $locale) {

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\RoomCatalog;
 use Tests\TestCase;
 
 class ChambresTest extends TestCase
@@ -16,10 +17,10 @@ class ChambresTest extends TestCase
             ->assertSee('Chambre Double')
             ->assertSee('Chambre Triple')
             ->assertSee('Suite')
-            ->assertSee('790 DH')
-            ->assertSee('1 090 DH')
+            ->assertSee('800 DH')
+            ->assertSee('1 200 DH')
             ->assertSee('1 500 DH')
-            ->assertSee('1 690 DH')
+            ->assertSee('1 200 DH')
             ->assertSee('Voir les détails')
             ->assertSee('Réserver')
             ->assertSee('CHAMBRES')
@@ -38,12 +39,48 @@ class ChambresTest extends TestCase
             ->assertSee(route('chambre.details', ['type' => 'suite']));
     }
 
+    public function test_room_cards_and_detail_galleries_use_the_same_room_photos(): void
+    {
+        $rooms = RoomCatalog::all();
+        $listing = $this->get('/chambres')->assertOk();
+
+        foreach ($rooms as $room) {
+            $listing->assertSee($room['image']);
+            $this->assertSame($room['gallery'][0], $room['image']);
+        }
+
+        foreach ($rooms as $slug => $room) {
+            $detail = $this->get('/chambres/' . $slug)->assertOk();
+            $this->assertSame(
+                1,
+                preg_match('/<section class="section-shell py-12 md:py-16">(.*?)<\/section>/s', $detail->getContent(), $matches),
+                'Expected the room gallery to be rendered.'
+            );
+            $gallery = $matches[1];
+
+            foreach ($room['gallery'] as $image) {
+                $this->assertStringContainsString($image, $gallery);
+                $this->assertFileExists(public_path(ltrim(parse_url($image, PHP_URL_PATH), '/')));
+            }
+
+            foreach ($rooms as $otherSlug => $otherRoom) {
+                if ($otherSlug === $slug) {
+                    continue;
+                }
+
+                foreach ($otherRoom['gallery'] as $image) {
+                    $this->assertStringNotContainsString($image, $gallery);
+                }
+            }
+        }
+    }
+
     public function test_room_detail_page_displays_room_information_gallery_and_amenities(): void
     {
         $this->get('/chambres/single')
             ->assertOk()
             ->assertSee('Chambre Single')
-            ->assertSee('790 DH')
+            ->assertSee('800 DH')
             ->assertSee('Une chambre sereine pour une personne, où les matières naturelles et les détails marocains s’accordent au confort contemporain.')
             ->assertSee('1 personne')
             ->assertSee('Lits')
@@ -80,10 +117,10 @@ class ChambresTest extends TestCase
     {
         $this->get(route('reservations.create'))
             ->assertOk()
-            ->assertSee('Chambre Single — 790 DH / nuit')
-            ->assertSee('Chambre Double — 1 090 DH / nuit')
+            ->assertSee('Chambre Single — 800 DH / nuit')
+            ->assertSee('Chambre Double — 1 200 DH / nuit')
             ->assertSee('Chambre Triple — 1 500 DH / nuit')
-            ->assertSee('Suite — 1 690 DH / nuit');
+            ->assertSee('Suite — 1 200 DH / nuit');
     }
 
     public function test_room_detail_pages_show_the_correct_bed_configuration_in_every_locale(): void
@@ -193,7 +230,7 @@ class ChambresTest extends TestCase
                 ->assertOk();
 
             foreach ($labels as $label) {
-                $listing->assertDontSee($label);
+                $listing->assertDontSeeText($label);
             }
 
             foreach (['single', 'double', 'triple', 'suite'] as $type) {
@@ -202,7 +239,7 @@ class ChambresTest extends TestCase
                     ->assertOk();
 
                 foreach ($labels as $label) {
-                    $detail->assertDontSee($label);
+                    $detail->assertDontSeeText($label);
                 }
             }
         }

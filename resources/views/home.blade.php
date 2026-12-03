@@ -36,7 +36,8 @@
 @section('content')
     <main id="home" class="overflow-hidden bg-[#f9f5ef] text-[#1d2d2a]">
         <section class="hero relative min-h-screen overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center" style="background-image: linear-gradient(90deg, rgba(10,18,16,0.72), rgba(10,18,16,0.28)), url('{{ asset('images/hero.jpg') }}');"></div>
+            <img src="{{ asset('images/rooms/ROOMS 1.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover" style="object-position: center 48%;">
+            <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,18,16,0.72),rgba(10,18,16,0.28))]"></div>
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(200,165,90,0.2),transparent_34%)]"></div>
 
             <div class="relative z-10">
@@ -78,7 +79,7 @@
                 </div>
 
                 <div class="relative overflow-hidden rounded-[2rem] border border-[#e3d5b0] bg-[#f1e7d5] p-4 shadow-[0_25px_80px_rgba(18,46,42,0.12)]">
-                    <img src="{{ asset('images/hero.jpg') }}" alt="{{ __('site.home.about.image_alt') }}" class="h-[520px] w-full rounded-[1.5rem] object-cover">
+                    <img src="{{ asset('images/rooms/ROOMS 1.jpg') }}" alt="{{ __('site.home.about.image_alt') }}" class="h-[520px] w-full rounded-[1.5rem] object-cover">
                     <div class="absolute bottom-8 left-8 right-8 rounded-[1.5rem] border border-white/40 bg-[#102f2b]/80 p-5 text-white backdrop-blur-sm">
                         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#e7c980]">{{ __('site.home.about.image_label') }}</p>
                         <p class="mt-3 text-2xl font-light">{{ __('site.home.about.image_caption') }}</p>
@@ -122,7 +123,7 @@
         <section id="breakfast" class="section-shell py-20 md:py-24">
             <div class="grid overflow-hidden rounded-[2rem] border border-[#e2d3a6] bg-[linear-gradient(135deg,#f7f0e2,#fffdf9)] shadow-[var(--shadow)] lg:grid-cols-[0.9fr_1.1fr]">
                 <div class="relative min-h-72 overflow-hidden bg-[#122b29]">
-                    <img src="{{ asset('images/rooms/atlas.jpg') }}" alt="{{ __('site.home.breakfast.image_alt') }}" class="absolute inset-0 h-full w-full object-cover opacity-75">
+                    <img src="{{ asset('images/rooms/home 11.jpg') }}" alt="{{ __('site.home.breakfast.image_alt') }}" class="absolute inset-0 h-full w-full object-cover opacity-75">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#102f2b]/85 via-transparent to-transparent"></div>
                     <p class="absolute bottom-7 left-7 right-7 font-display text-3xl text-white md:text-4xl">{{ __('site.home.breakfast.image_caption') }}</p>
                 </div>
@@ -139,7 +140,7 @@
         </section>
 
         <section id="atmosphere" class="relative overflow-hidden bg-[#122b29] py-24 text-white md:py-28">
-            <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('{{ asset('images/rooms/suite.jpg') }}');"></div>
+            <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('{{ asset('images/rooms/home 11.jpg') }}');"></div>
             <div class="absolute inset-0 bg-[linear-gradient(110deg,rgba(18,43,41,0.98),rgba(18,43,41,0.78))]"></div>
             <div class="relative z-10 section-shell grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
                 <div class="max-w-xl">
