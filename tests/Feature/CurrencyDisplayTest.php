@@ -11,16 +11,16 @@ class CurrencyDisplayTest extends TestCase
     public function test_mad_prices_are_formatted_in_the_currency_for_each_locale(): void
     {
         $expected = [
-            'fr' => '1 090 MAD',
-            'en' => '100 EUR',
-            'es' => '100 EUR',
-            'ar' => '1 090 MAD',
+            'fr' => '1 200 MAD',
+            'en' => '110 EUR',
+            'es' => '110 EUR',
+            'ar' => '1 200 MAD',
         ];
 
         foreach ($expected as $locale => $formattedPrice) {
             app()->setLocale($locale);
 
-            $this->assertSame($formattedPrice, Currency::formatMad(1090));
+            $this->assertSame($formattedPrice, Currency::formatMad(1200));
         }
     }
 
